@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método CIA · Inteligencia comercial para agentes</title>
+<meta name="description" content="Programa intensivo de 3 semanas para agentes inmobiliarios: deja de ser invisible en redes y capta propietarios con estrategia y apoyo de la inteligencia artificial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Montserrat:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#091B2B;--marino:#0E2A56;--celeste:#A4D7EA;--celeste2:#5DB6E0;--texto:#191C1F;--blanco:#fff;--ambar:#E9A46A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Lato,system-ui,sans-serif;color:var(--texto);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:Raleway,Montserrat,sans-serif;line-height:1.2;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.ce{color:var(--celeste)} .ce2{color:var(--celeste2)}
+.btn{display:block;width:100%;max-width:560px;margin:0 auto;text-align:center;text-decoration:none;font:700 18px/1.3 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:20px 24px;border-radius:8px;background:var(--celeste);color:var(--marino);box-shadow:0 10px 30px rgba(164,215,234,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(164,215,234,.4)}
+.btn-dark{background:var(--marino);color:#fff;box-shadow:none}
+section{padding:72px 0}
+.center{text-align:center}
+/* HERO */
+.hero{position:relative;background:var(--noche) url("https://static-media.hotmart.com/npsf_FLHQIEcny-OlUT32ER-Avw=/filters:quality(100):format(webp)/klickart-prod/uploads/media/file/9777177/cabeza.png") right center/auto 100% no-repeat;color:#fff;padding:36px 0 64px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noche) 0%,var(--noche) 42%,rgba(9,27,43,.55) 62%,rgba(9,27,43,0) 80%)}
+.hero .wrap{position:relative}
+.marca{font:800 15px/1.1 Raleway,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--celeste);margin-bottom:34px}
+.marca small{display:block;font:500 12px Montserrat,sans-serif;letter-spacing:1px;color:#ACB7C8;margin-top:4px;text-transform:none}
+.hero-txt{max-width:560px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+.hero p.sub{font:400 17px/1.65 Montserrat,sans-serif;color:#E8EEF5;margin:22px 0 30px}
+.hero .btn{margin:0;max-width:440px}
+.precio-hero{margin-top:16px;font:500 14px Montserrat,sans-serif;color:#ACB7C8}
+.diag{margin:26px 0 14px;max-width:440px;font-size:15.5px;color:#D5DEE8}
+.diag b{color:var(--celeste)}
+.hero .btn-dark{border:2px solid var(--celeste);background:var(--marino);color:#fff}
+/* TICKER */
+.ticker{background:var(--celeste);color:var(--marino);overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2;border-top:3px solid var(--marino);border-bottom:3px solid var(--marino)}
+.ticker span{display:inline-block;padding:12px 0;font:700 16px/1 "Courier New",monospace;letter-spacing:1px;animation:mov 28s linear infinite}
+@keyframes mov{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* PARA QUIEN */
+.azul{background:var(--marino);color:#fff}
+.azul h2{font-size:clamp(26px,3.4vw,36px)}
+.caja{max-width:560px;margin:34px auto 0;border:1px solid var(--celeste);border-radius:12px;padding:30px 34px}
+.check{list-style:none;padding:0;margin:0}
+.check li{position:relative;padding-left:36px;margin:12px 0;font:500 17px/1.45 Montserrat,sans-serif}
+.check li:before{content:"✓";position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:#22C55E;color:#fff;font:700 14px/23px sans-serif;text-align:center}
+/* FAMILIAR */
+.familiar h2{font-size:clamp(28px,3.6vw,40px);color:var(--marino)}
+.familiar .intro{max-width:760px;margin:20px auto 0;font-size:18px}
+.familiar .intro b{color:var(--marino)}
+.dolor{max-width:520px;margin:30px auto;border:2px solid #E03131;border-radius:12px;padding:24px 30px;text-align:left}
+.dolor li{list-style:none;position:relative;padding-left:34px;margin:12px 0;font:500 17px/1.45 Montserrat,sans-serif}
+.dolor li:before{content:"✕";position:absolute;left:0;top:-1px;color:#E03131;font:900 22px/1 sans-serif}
+.resalta{display:inline;background:rgba(164,215,234,.44);font-size:18px;line-height:1.9;padding:2px 0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
+.tres div{background:var(--marino);color:#fff;border-radius:10px;padding:22px;font:500 16px/1.45 Montserrat,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}
+/* METODO */
+.metodo{background:var(--marino);color:#fff}
+.metodo h2{font-size:clamp(28px,3.6vw,40px)}
+.metodo .lead{max-width:760px;margin:16px auto 0;color:#D5DEE8}
+.semanas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.sem{background:rgba(255,255,255,.04);border:1px solid rgba(164,215,234,.35);border-radius:12px;padding:22px 24px}
+.sem .n{font:700 13px Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--celeste)}
+.sem h3{font-size:20px;margin:6px 0 8px}
+.sem p{margin:0;color:#C9D4E0;font-size:16px}
+.sem p b{color:#fff}
+/* INCLUYE */
+.incluye h2{font-size:clamp(28px,3.6vw,40px);color:var(--marino)}
+.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+.inc{border:2px solid var(--celeste);border-radius:12px;padding:24px}
+.inc .ico{width:44px;height:44px;border-radius:10px;background:var(--marino);color:var(--celeste);display:flex;align-items:center;justify-content:center;font:800 18px Raleway,sans-serif;margin-bottom:12px}
+.inc h3{font-size:18px;color:var(--marino);margin-bottom:6px}
+.inc p{margin:0;font-size:16px}
+/* CONFIANZA */
+.confianza{background:var(--noche);color:#fff}
+.confianza h2{font-size:clamp(28px,3.6vw,40px)}
+.testi{display:grid;grid-template-columns:315px 1fr;gap:40px;align-items:center;max-width:900px;margin:40px auto 0}
+.video{position:relative;width:100%;aspect-ratio:9/16;max-height:560px;border:3px solid var(--celeste);border-radius:10px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.testi blockquote{margin:0;font:italic 400 20px/1.6 Lato,sans-serif;color:#E8EEF5}
+.testi .quien{display:flex;align-items:center;gap:14px;margin-top:22px}
+.testi .quien img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--celeste)}
+.testi .quien b{display:block;font:700 17px Montserrat,sans-serif;color:#fff}
+.testi .quien span{font-size:15px;color:var(--celeste)}
+.trabajado{margin-top:60px}
+.trabajado h3{font-size:22px}
+.personas{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:26px}
+.persona{display:flex;align-items:center;gap:12px;text-align:left}
+.persona img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--celeste)}
+.persona b{display:block;font:700 15px Montserrat,sans-serif}
+.persona span{font-size:14px;color:#ACB7C8}
+.persona .ini{width:58px;height:58px;border-radius:50%;border:2px solid var(--celeste);display:flex;align-items:center;justify-content:center;font:700 18px Montserrat,sans-serif;color:var(--celeste);background:rgba(164,215,234,.08);flex:none}
+.trabajado .sub{margin:10px auto 0;max-width:640px;color:#ACB7C8;font-size:16px}
+.marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.marcas span{border:1px solid rgba(164,215,234,.5);border-radius:999px;padding:8px 18px;font:600 14px Montserrat,sans-serif;color:var(--celeste)}
+/* BIO */
+.bio{background:var(--noche);color:#fff;padding-top:20px}
+.bio-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.bio img{width:100%;border-radius:14px;display:block}
+.bio h2{font-size:clamp(40px,5vw,58px)}
+.bio .rol{font:italic 400 16px Lato,sans-serif;color:var(--celeste);margin:6px 0 20px}
+.bio p{color:#D5DEE8;margin:0 0 16px;font-size:16.5px}
+/* OFERTA */
+.oferta{background:var(--marino);color:#fff}
+.oferta h2{font-size:clamp(28px,3.6vw,40px)}
+.precio-card{max-width:520px;margin:34px auto 0;background:#fff;color:var(--texto);border-radius:16px;padding:34px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.precio-card .tag{display:inline-block;background:var(--ambar);color:var(--noche);font:700 13px Montserrat,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.precio-card .antes{font:500 18px Montserrat,sans-serif;color:#7A8594;text-decoration:line-through}
+.precio-card .ahora{font:800 54px/1.1 Raleway,sans-serif;color:var(--marino);margin:4px 0}
+.precio-card .cuotas{font:500 16px Montserrat,sans-serif;color:#44505E;margin-bottom:22px}
+.precio-card .btn{background:var(--marino);color:#fff}
+.precio-card ul{text-align:left;margin:22px 0 0;padding:0}
+.precio-card li{list-style:none;position:relative;padding-left:28px;margin:8px 0;font-size:15.5px}
+.precio-card li:before{content:"✓";position:absolute;left:0;color:#22C55E;font-weight:900}
+.cuenta{font:600 15px Montserrat,sans-serif;color:var(--marino);margin:-8px 0 18px}
+.cupos{margin-top:16px;font-size:14px;color:#5E7184}
+/* GARANTIA */
+.garantia{background:var(--marino);color:#fff;padding-top:0}
+.garantia img{width:190px;display:block;margin:0 auto 20px}
+.garantia p{font:500 20px/1.6 Montserrat,sans-serif;max-width:620px;margin:0 auto 30px}
+.garantia b{color:var(--celeste)}
+/* FAQ */
+.faq{background:var(--celeste)}
+.faq h2{font-size:clamp(28px,3.6vw,42px);color:var(--marino);text-transform:uppercase}
+.faq-list{max-width:900px;margin:34px auto 0}
+details{background:#fff;border-radius:8px;margin:12px 0;padding:0;overflow:hidden}
+summary{list-style:none;cursor:pointer;background:var(--marino);color:#fff;font:700 16px Montserrat,sans-serif;padding:18px 54px 18px 22px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"⌄";position:absolute;right:22px;top:12px;font-size:24px;transition:transform .2s}
+details[open] summary:after{transform:rotate(180deg)}
+details p{margin:0;padding:18px 22px;font-size:16px}
+footer{background:var(--noche);color:#ACB7C8;font:500 14px Montserrat,sans-serif;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer b{color:#fff}
+@media (max-width:860px){
+ .hero{background-size:auto 60%;background-position:center bottom;padding-bottom:62vw}
+ .hero:before{background:linear-gradient(180deg,var(--noche) 0%,var(--noche) 55%,rgba(9,27,43,0) 85%)}
+ .tres,.inc-grid,.semanas{grid-template-columns:1fr}
+ .testi,.bio-grid{grid-template-columns:1fr}
+ .testi .video{max-width:315px;margin:0 auto}
+ section{padding:56px 0}
+}
+/* TOQUE INMOBILIARIO HERO */
+.hero{overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(9,27,43,0) 0%,rgba(9,27,43,.95) 32%,var(--noche) 48%);z-index:0}
+.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;pointer-events:none;z-index:1}
+.grafico-inmo{position:absolute;right:3%;bottom:28px;width:44%;max-width:600px;z-index:1;pointer-events:none}
+.hero .wrap{z-index:2}
+@media (max-width:860px){
+ .skyline{height:70px}
+ .hero{background-size:180vw auto;background-position:82% calc(100% - 8vw);padding-bottom:calc(72vw + 46vw)}
+ .hero:after{height:56vw;background:linear-gradient(180deg,rgba(9,27,43,0),var(--noche) 22%)}
+ .grafico-inmo{width:88%;right:auto;left:6%;bottom:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#A4D7EA" fill-opacity=".10" d="M0 120V88h40V60h30v28h26V40h44v48h20V70l30-24 30 24v18h24V30h18V18h20v12h18v58h30V56h50v32h22V64l34-28 34 28v24h26V24h56v64h20V50h40v38h30V72l26-22 26 22v16h28V36h24V22h30v14h22v52h34V58h44v30h24V44h60v44h22V66l30-26 30 26v22h26V28h50v60h20V54h36v34h30V74l24-20 24 20v14h30V40h40v48h24V62h40v58z"/>
+  <path fill="#A4D7EA" fill-opacity=".18" d="M0 120v-14h60V92h40v14h50V84l26-18 26 18v22h70V96h40v10h60V90l30-20 30 20v16h80V94h50v12h70V86l28-20 28 20v20h90V96h40v10h60V92l24-16 24 16v14h80V98h50v8h70V88l30-20 30 20v18h60V96h46v24z"/>
+</svg>
+ <svg class="grafico-inmo" viewBox="0 0 600 260" aria-hidden="true">
+  <rect x="30" y="190" width="56" height="60" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="42" y="204" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="64" y="204" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="42" y="226" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="64" y="226" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="110" y="170" width="56" height="80" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="122" y="184" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="144" y="184" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="122" y="206" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="144" y="206" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="122" y="228" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="144" y="228" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="190" y="150" width="56" height="100" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="202" y="164" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="224" y="164" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="202" y="186" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="224" y="186" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="202" y="208" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="224" y="208" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="202" y="230" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="224" y="230" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="270" y="132" width="56" height="118" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="282" y="146" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="304" y="146" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="282" y="168" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="304" y="168" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="282" y="190" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="304" y="190" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="282" y="212" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="304" y="212" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="282" y="234" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="304" y="234" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="350" y="110" width="56" height="140" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="362" y="124" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="384" y="124" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="362" y="146" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="384" y="146" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="362" y="168" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="384" y="168" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="362" y="190" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="384" y="190" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="362" y="212" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="384" y="212" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="362" y="234" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="384" y="234" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="430" y="85" width="56" height="165" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="442" y="99" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="99" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="442" y="121" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="121" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="442" y="143" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="143" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="442" y="165" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="165" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="442" y="187" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="187" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="442" y="209" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="209" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="442" y="231" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="464" y="231" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="510" y="55" width="56" height="195" rx="3" fill="#A4D7EA" fill-opacity=".14" stroke="#A4D7EA" stroke-opacity=".35"/><rect x="522" y="69" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="69" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="91" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="91" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="113" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="113" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="135" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="135" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="157" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="157" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="179" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="179" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="201" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="201" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="522" y="223" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/><rect x="544" y="223" width="10" height="8" fill="#A4D7EA" fill-opacity=".28"/>
+  <polyline points="58,172 138,152 218,132 298,114 378,92 458,67 538,37" fill="none" stroke="#A4D7EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="172" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/><circle cx="138" cy="152" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/><circle cx="218" cy="132" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/><circle cx="298" cy="114" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/><circle cx="378" cy="92" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/><circle cx="458" cy="67" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/><circle cx="538" cy="37" r="5" fill="#091B2B" stroke="#A4D7EA" stroke-width="3"/>
+  <path d="M524 33 L544 15 M544 15 l-14 2 M544 15 l-2 14" stroke="#A4D7EA" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <text x="30" y="34" fill="#A4D7EA" font-family="Montserrat,sans-serif" font-weight="600" font-size="16" letter-spacing="2">META REFERENCIAL DE UN AGENTE</text>
+  <text x="30" y="80" fill="#fff" font-family="Raleway,sans-serif" font-weight="800" font-size="44">US$ 100 000</text>
+  <text x="30" y="108" fill="#D5DEE8" font-family="Montserrat,sans-serif" font-weight="500" font-size="18">al año en comisiones</text>
+ </svg>
+ <div class="wrap">
+  <div class="marca">Método CIA<small>Inteligencia comercial para agentes</small></div>
+  <div class="hero-txt">
+   <h1>Crea un <span class="ce">sistema de captación con Inteligencia Artificial</span> en tu Instagram y en 90 días <span class="ce">supera las captaciones de tu último trimestre</span>, incluso si hoy no publicas nada o no sabes nada de IA.</h1>
+   <p class="sub">Un programa online y práctico que destila lo que aplico desde 2021 en marketing inmobiliario, lo conecta con Inteligencia Artificial y lo convierte en acciones concretas para agentes inmobiliarios. Ordena tu marca, publica con constancia y capta propietarios sin perder tiempo ni gastar de más.</p>
+   <a class="btn js-checkout" href="#oferta">Accede al Método CIA</a>
+   <div class="precio-hero js-precio-hero">Inicio: lunes 11 de enero de 2027 · Solo 20 cupos</div>
+   <p class="diag"><i>O accede a una <b>sesión gratis</b> de diagnóstico conmigo para conocer en qué punto te encuentras ahora mismo y cómo puedo ayudarte.</i></p>
+   <a class="btn btn-dark js-diag" href="https://wa.me/51914478944?text=Hola%20Adrian%2C%20quiero%20mi%20sesi%C3%B3n%20gratis%20de%20diagn%C3%B3stico" target="_blank" rel="noopener">Accede a sesión de diagnóstico</a>
+  </div>
+ </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><span>INSCRIPCIONES ABIERTAS · COHORTE 1 · INICIO 11 DE ENERO · SOLO 20 CUPOS · INSCRIPCIONES ABIERTAS · COHORTE 1 · INICIO 11 DE ENERO · SOLO 20 CUPOS · INSCRIPCIONES ABIERTAS · COHORTE 1 · INICIO 11 DE ENERO · SOLO 20 CUPOS · INSCRIPCIONES ABIERTAS · COHORTE 1 · INICIO 11 DE ENERO · SOLO 20 CUPOS ·&nbsp;</span></div>
+
+<section class="azul center">
+ <div class="wrap">
+  <h2>¿Para quién es<br><span class="ce">el Método CIA?</span></h2>
+  <div class="caja">
+   <ul class="check">
+    <li>Agentes y asesoras de franquicias inmobiliarias</li>
+    <li>Agentes independientes que quieren más exclusivas</li>
+    <li>Brokers que quieren un sistema para su equipo</li>
+    <li>Quienes publican en redes, pero no reciben llamadas</li>
+    <li>Quienes no publican porque no saben qué decir</li>
+    <li>Quienes quieren usar la IA sin volverse expertos</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="familiar center">
+ <div class="wrap">
+  <h2>¿Esto te <span class="ce2">suena familiar?</span></h2>
+  <p class="intro">En mis más de 5 años de trayectoria en marketing inmobiliario he visto <b>el mismo patrón</b>:<br>
+  Los agentes que postergan su marca personal y la innovación <b>se frenan y dejan exclusivas sobre la mesa</b>.<br>
+  Muchos intentan captar a pura <b>intuición y copiando videos de redes</b>.<br>
+  Ya lo sabes... lo que funciona en internet rara vez funciona en el mercado real.<br>
+  La diferencia hoy es <b>captar con estrategia</b> e implementar rápido con <b>IA práctica</b>.<br>
+  <i><b>Si no lo haces, es probable que sigas en:</b></i></p>
+  <ul class="dolor">
+   <li>Modo apagafuegos: corriendo detrás de cada referido.</li>
+   <li>Captaciones intermitentes y poco seguimiento a tus contactos.</li>
+   <li>Decisiones sin datos: no sabes qué contenido te trae propietarios.</li>
+   <li>Todo en tu cabeza: sin calendario ni procesos, y los mismos errores cada mes.</li>
+   <li>Contenido que produce likes, pero no mensajes ni citas.</li>
+  </ul>
+  <p><span class="resalta"><b>El Método CIA está diseñado para que</b> obtengas claridad total sobre tu zona, tu propietario ideal y tus números, publiques con un calendario que sí cumples e integres IA práctica para producir más en menos tiempo; logres resultados visibles en 7 días y tengas tu mejor trimestre en captaciones.</span></p>
+  <div class="tres">
+   <div>Alcanza resultados visibles en solo 7 días.</div>
+   <div>Deja de depender del referido y toma el control.</div>
+   <div>Supera la intuición sin datos y las captaciones intermitentes.</div>
+  </div>
+  <a class="btn js-checkout" href="#oferta">» Quiero el Método CIA para mi negocio</a>
+ </div>
+</section>
+
+<section class="confianza center">
+ <div class="wrap">
+  <h2>Ellos ya <span class="ce">confiaron en mí</span></h2>
+  <div class="testi" style="text-align:left">
+   <div class="video"><iframe src="https://cf-embed.play.hotmart.com/embed/rRAQzzw6R1" title="Testimonio de Jorge Chávez del Mazo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+   <div>
+    <blockquote>Jorge Chávez del Mazo, broker inmobiliario, cuenta en este video cómo fue su experiencia trabajando conmigo.</blockquote>
+    <div class="quien"><img src="https://static-media.hotmart.com/-lpuUtI-E0aLKwJ6khu-v0zqOBQ=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/9813547/358554047_18098585254334210_8604187376305704223_n.png" alt="Jorge Chávez del Mazo"><div><b>Jorge Chávez del Mazo</b><span>Broker inmobiliario</span></div></div>
+   </div>
+  </div>
+  <div class="trabajado">
+   <h3>En el rubro inmobiliario</h3>
+   <p class="sub">He trabajado en distintas inmobiliarias y con desarrolladores, y de la mano de referentes del sector.</p>
+   <div class="marcas"><span>AZ Home Inmobiliaria</span><span>RE/MAX</span><span>Viviendo Mejor</span><span>Desarrolladores inmobiliarios</span></div>
+   <div class="personas">
+    <div class="persona"><img src="https://static-media.hotmart.com/-lpuUtI-E0aLKwJ6khu-v0zqOBQ=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/9813547/358554047_18098585254334210_8604187376305704223_n.png" alt="Jorge Chávez del Mazo"><div><b>Jorge Chávez del Mazo</b><span>Broker inmobiliario</span></div></div>
+    <div class="persona"><span class="ini">EG</span><div><b>Erick Gutiérrez</b><span>Desarrollador inmobiliario</span></div></div>
+    <div class="persona"><span class="ini">EC</span><div><b>Edwin Cielos</b><span>Broker inmobiliario</span></div></div>
+   </div>
+   <p class="sub">…y muchos más.</p>
+  </div>
+  <div class="trabajado">
+   <h3>Como emprendedor</h3>
+   <p class="sub">También he trabajado de la mano con estas marcas y personas.</p>
+   <div class="marcas"><span>Teletón</span><span>Montalvo</span><span>Circum Experiencia</span></div>
+   <div class="personas">
+    <div class="persona"><img src="https://static-media.hotmart.com/2adK2Bu6BP9jSGLic3SNq9t14lg=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/9813447/681a55f7c4586ab1be24a1b4.png" alt="Cristian Arens"><div><b>Cristian Arens</b><span>Circum Experiencia</span></div></div>
+    <div class="persona"><img src="https://static-media.hotmart.com/_VUeU5EOZ4sYJIHY6tyQLei_Jg8=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/9813552/vlcsnap-2025-09-03-22h20m12s577.png" alt="Gerson Santillana"><div><b>Gerson Santillana</b><span>Montalvo Institute Trujillo</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="bio">
+ <div class="wrap bio-grid">
+  <img src="https://static-media.hotmart.com/gc85luBDmsL1U99vlO4h-gG1iAA=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/9813636/adrian_collage_1.png" alt="Adrian Flores en talleres y reuniones de trabajo">
+  <div>
+   <h2>Adrian Flores</h2>
+   <div class="rol">Fundador de CIA - Inteligencia comercial para agentes</div>
+   <p>Comunicador audiovisual y máster en Administración de Empresas. Desde 2021 trabajo en marketing inmobiliario y creación de contenido para desarrolladores, agentes y brokers. He trabajado en distintas inmobiliarias, como AZ Home Inmobiliaria, RE/MAX y Viviendo Mejor, y con otros desarrolladores inmobiliarios. Como líder comercial he dirigido un equipo inmobiliario, así que conozco la captación desde adentro: metas, seguimiento y cierre. También he trabajado de la mano con referentes del sector como Erick Gutiérrez, Jorge Chávez y Edwin Cielos, y muchos más.</p>
+   <p>Como emprendedor, además, he trabajado de la mano con marcas como Teletón, Montalvo y Circum Experiencia.</p>
+   <p>En estos años vi que a los agentes no les falta talento: les falta un sistema. Por eso creé CIA, una agencia de inteligencia comercial que ayuda a agentes inmobiliarios a captar propietarios con estrategia, contenido y constancia.</p>
+   <p>El Método CIA es ese mismo sistema, explicado paso a paso para que lo apliques tú, con mi acompañamiento y con la IA como aliada. Mi forma de trabajar se resume en una frase: <b>estrategia antes que suerte</b>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="metodo center">
+ <div class="wrap">
+  <h2>Lo que haremos en <span class="ce">3 semanas intensivas</span></h2>
+  <p class="lead">Cada semana se libera un módulo grabado y el domingo nos vemos en vivo 2 horas para revisar e implementar juntos. Sales de cada semana con tu sistema funcionando, no con apuntes.</p>
+  <div class="semanas" style="text-align:left">
+   <div class="sem" style="grid-column:1/-1"><div class="n">Módulo 0 · Acceso inmediato al comprar</div><h3>Tu meta 2027 en números</h3><p>Calculas cuántas captaciones necesitas este año y las bajas a un plan semanal. <b>Entregable:</b> calculadora de meta 2027 llena.</p></div>
+   <div class="sem"><div class="n">Semana 1 · Posicionamiento y contenido</div><h3>De invisible a referente de tu zona</h3><p>Defines tu zona, tu propietario ideal y tu promesa; renuevas tu perfil y aprendes las estructuras de reel que retienen, generan comentarios y se comparten. <b>Entregables:</b> perfil de Instagram renovado y 3 guiones escritos con IA.<br><b>Sesión en vivo:</b> domingo 17 de enero, 9 a. m. (hora de Perú)</p></div>
+   <div class="sem"><div class="n">Semana 2 · Constancia y producción</div><h3>Un mes de contenido en una tarde</h3><p>Armas tu calendario y produces en lote con IA: guiones, copys y portadas. Montas tu palabra clave para que cada reel genere conversaciones. <b>Entregables:</b> calendario de 4 semanas, 4 reels grabados y tu palabra clave activa.<br><b>Sesión en vivo:</b> domingo 24 de enero, 9 a. m. (hora de Perú)</p></div>
+   <div class="sem" style="grid-column:1/-1"><div class="n">Semana 3 · Captación y cierre</div><h3>Del comentario a la exclusiva</h3><p>Conviertes mensajes en citas, preparas tu presentación de captación para propietarios y defines tu tablero para medir qué contenido te trae exclusivas. <b>Entregables:</b> guion de mensajes y llamadas, presentación de captación, tablero y plan de 90 días.<br><b>Sesión en vivo:</b> domingo 31 de enero, 9 a. m. (hora de Perú)</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="incluye center">
+ <div class="wrap">
+  <h2>Todo lo que <span class="ce2">incluye</span></h2>
+  <div class="inc-grid" style="text-align:left">
+   <div class="inc"><div class="ico">4</div><h3>4 módulos grabados</h3><p>Clases cortas y prácticas en el área de miembros de Hotmart, con 12 meses de acceso.</p></div>
+   <div class="inc"><div class="ico">3</div><h3>3 sesiones en vivo de 2 horas</h3><p>Los domingos 17, 24 y 31 de enero a las 9 a. m. (hora de Perú; 8 a. m. en México, 11 a. m. en Chile y Argentina) por Google Meet, para revisar e implementar juntos. Quedan grabadas.</p></div>
+   <div class="inc"><div class="ico">W</div><h3>Grupo de WhatsApp</h3><p>Para resolver dudas entre sesiones con el grupo de tu cohorte.</p></div>
+   <div class="inc"><div class="ico">IA</div><h3>Prompts de IA</h3><p>Instrucciones listas para escribir guiones, copys y respuestas en minutos.</p></div>
+   <div class="inc"><div class="ico">+</div><h3>Plantillas y banco de ideas</h3><p>Guiones, 30 ideas de reels de zona y la calculadora de meta 2027.</p></div>
+   <div class="inc"><div class="ico">✓</div><h3>Certificado</h3><p>Certificado de conclusión al terminar el programa.</p></div>
+  </div>
+  <a class="btn js-checkout" href="#oferta">» Quiero mi lugar en la cohorte 1</a>
+ </div>
+</section>
+
+<section class="oferta center" id="oferta">
+ <div class="wrap">
+  <h2>Asegura tu lugar en la <span class="ce">cohorte 1</span></h2>
+  <div class="precio-card">
+   <div class="tag js-tag">Inscripción abierta</div>
+   <div class="antes js-antes" hidden>S/ 697</div>
+   <div class="ahora js-ahora">S/ 697</div>
+   <div class="cuotas js-cuotas">o hasta 12 cuotas con tarjeta de crédito</div>
+   <div class="cuenta js-cuenta" hidden></div>
+   <a class="btn js-checkout" href="#">Quiero unirme al Método CIA</a>
+   <ul>
+    <li>4 módulos grabados con 12 meses de acceso</li>
+    <li>3 sesiones en vivo de 2 horas (domingos, 9 a. m. hora de Perú)</li>
+    <li>Grupo de WhatsApp de la cohorte</li>
+    <li>Plantillas, banco de ideas y prompts de IA</li>
+    <li>Garantía de 7 días</li>
+   </ul>
+   <div class="cupos">Solo 20 cupos. Inicio: lunes 11 de enero de 2027. Pago seguro procesado por Hotmart.</div>
+  </div>
+ </div>
+</section>
+
+<section class="garantia center">
+ <div class="wrap">
+  <img src="https://static-media.hotmart.com/3DfxVDr1PfbEUyhMwGNe1M0Cvbw=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/5399326/garantia-vendas_assets_template-albertoni.png" alt="Sello de garantía">
+  <p>Si luego de <b>7 días de probar el programa</b> sientes que no es para ti, te devolvemos <b>el 100 % de tu inversión</b>.</p>
+  <a class="btn js-checkout" href="#">» Quiero acceder ahora al Método CIA</a>
+ </div>
+</section>
+
+<section class="faq">
+ <div class="wrap">
+  <h2 class="center">Preguntas frecuentes</h2>
+  <div class="faq-list">
+   <details><summary>¿Para quién es este programa?</summary><p>Para agentes y asesoras inmobiliarias, de franquicia o independientes, que quieren captar propietarios desde sus redes con un sistema claro y constante.</p></details>
+   <details><summary>¿Necesito saber de marketing o de inteligencia artificial?</summary><p>No. Empezamos desde cero y te damos las instrucciones de IA listas para usar. Solo necesitas tu celular y unas horas a la semana.</p></details>
+   <details><summary>¿Cuánto tiempo a la semana necesito?</summary><p>Unas 5 a 6 horas: el módulo grabado, la sesión en vivo de 2 horas del domingo y la tarea de la semana. Son 3 semanas intensas para que salgas con todo funcionando.</p></details>
+   <details><summary>¿Qué pasa si no puedo asistir a una sesión en vivo?</summary><p>Todas las sesiones quedan grabadas en el área de miembros, y puedes dejar tus dudas en el grupo de WhatsApp.</p></details>
+   <details><summary>¿Cómo funciona el "Plazo de Garantía"?</summary><p>El Plazo de Garantía es el periodo que tienes para pedir el reembolso del 100 % de tu compra si el programa no te resulta satisfactorio. En el Método CIA son 7 días desde tu compra, y lo pides directamente desde Hotmart.</p></details>
+   <details><summary>¿Qué es y cómo funciona el Certificado de Conclusión digital?</summary><p>Al terminar el programa puedes emitir tu certificado digital de conclusión dentro del área de miembros. Puedes compartirlo en redes como LinkedIn e incluirlo en tu currículum.</p></details>
+   <details><summary>¿Cómo accedo al programa?</summary><p>Recibirás el acceso por correo apenas se confirme tu pago. También puedes entrar así: 01 - Inicia sesión en Hotmart haciendo clic en "Entrar". 02 - Ve al menú lateral y luego a "Mi cuenta". 03 - Haz clic en "Mis compras" y allí encontrarás el Método CIA. Si tienes algún inconveniente para ingresar, escríbenos al WhatsApp <a href="https://wa.me/51914478944" target="_blank" rel="noopener">+51 914 478 944</a>.</p></details>
+   <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí. Puedes pagar con tarjeta de crédito en hasta 12 cuotas, o con los otros medios de pago que muestre Hotmart en el checkout.</p></details>
+   <details><summary>¿Tengo dudas antes de comprar?</summary><p>Escríbeme por WhatsApp al <a href="https://wa.me/51914478944" target="_blank" rel="noopener">+51 914 478 944</a> y te respondo.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap"><b>CIA - Inteligencia comercial para agentes</b><span>Inteligencia Inmobiliaria · © 2026 Adrian Flores</span></div>
+</footer>
+
+<script>
+// CONFIG: links de pago de Hotmart (producto 9248670)
+const CONFIG = {
+  checkoutNormal:   "https://pay.hotmart.com/M108946147T?off=0y48v523",
+  checkoutFundador: "https://pay.hotmart.com/M108946147T?off=gnkl8rm3",
+  // Precio fundador: solo con ?oferta=fundador y hasta el 1-ene-2027 23:59 (Lima)
+  finFundador: new Date("2027-01-01T23:59:59-05:00")
+};
+(function(){
+  const q = new URLSearchParams(location.search);
+  const ahoraT = new Date();
+  const fundador = q.get("oferta") === "fundador" && ahoraT < CONFIG.finFundador;
+  const link = fundador ? CONFIG.checkoutFundador : CONFIG.checkoutNormal;
+  document.querySelectorAll(".js-checkout").forEach(a => {
+    a.href = (link && link !== "#oferta") ? link : "#oferta";
+    if (link && link.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  if (!fundador) return;
+  document.querySelector(".js-tag").textContent = "Precio fundador · solo asistentes a la clase";
+  document.querySelector(".js-antes").hidden = false;
+  document.querySelector(".js-ahora").textContent = "S/ 397";
+  document.querySelector(".js-precio-hero").textContent = "Precio fundador S/ 397 (antes S/ 697) · Inicio: lunes 11 de enero · Solo 20 cupos";
+  const c = document.querySelector(".js-cuenta"); c.hidden = false;
+  const tick = () => {
+    let s = Math.max(0, Math.floor((CONFIG.finFundador - new Date())/1000));
+    const d = Math.floor(s/86400); s%=86400; const h = Math.floor(s/3600); s%=3600; const m = Math.floor(s/60); s%=60;
+    c.textContent = "El precio fundador termina en " + d + " d " + String(h).padStart(2,"0") + " h " + String(m).padStart(2,"0") + " min " + String(s).padStart(2,"0") + " s";
+  };
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
