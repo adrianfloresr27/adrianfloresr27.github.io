@@ -142,6 +142,9 @@ footer b{color:#fff}
  .testi .video{max-width:315px;margin:0 auto}
  section{padding:56px 0}
 }
+/* VSL */
+.vsl{position:relative;aspect-ratio:16/9;margin:26px 0 0;border:3px solid var(--celeste);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* TOQUE INMOBILIARIO HERO */
 .hero{overflow:hidden}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(9,27,43,0) 0%,rgba(9,27,43,.95) 32%,var(--noche) 48%);z-index:0}
@@ -176,6 +179,7 @@ footer b{color:#fff}
   <div class="marca">Método CIA<small>Inteligencia comercial para agentes</small></div>
   <div class="hero-txt">
    <h1>Crea un <span class="ce">sistema de captación con Inteligencia Artificial</span> en tu Instagram y en 90 días <span class="ce">supera las captaciones de tu último trimestre</span>, incluso si hoy no publicas nada o no sabes nada de IA.</h1>
+   <div class="vsl js-vsl" hidden></div>
    <p class="sub">Un programa online y práctico que destila lo que aplico desde 2021 en marketing inmobiliario, lo conecta con Inteligencia Artificial y lo convierte en acciones concretas para agentes inmobiliarios. Ordena tu marca, publica con constancia y capta propietarios sin perder tiempo ni gastar de más.</p>
    <a class="btn js-checkout" href="#oferta">Accede al Método CIA</a>
    <div class="precio-hero js-precio-hero">Inicio: lunes 11 de enero de 2027 · Solo 20 cupos</div>
@@ -361,7 +365,9 @@ const CONFIG = {
   checkoutNormal:   "https://pay.hotmart.com/M108946147T?off=0y48v523",
   checkoutFundador: "https://pay.hotmart.com/M108946147T?off=gnkl8rm3",
   // Precio fundador: solo con ?oferta=fundador y hasta el 1-ene-2027 23:59 (Lima)
-  finFundador: new Date("2027-01-01T23:59:59-05:00")
+  finFundador: new Date("2027-01-01T23:59:59-05:00"),
+  // VSL: pega aquí el link de inserción del video (p. ej. https://cf-embed.play.hotmart.com/embed/XXXX). Vacío = no se muestra.
+  vslUrl: ""
 };
 (function(){
   const q = new URLSearchParams(location.search);
@@ -384,6 +390,12 @@ const CONFIG = {
     c.textContent = "El precio fundador termina en " + d + " d " + String(h).padStart(2,"0") + " h " + String(m).padStart(2,"0") + " min " + String(s).padStart(2,"0") + " s";
   };
   tick(); setInterval(tick, 1000);
+})();
+(function(){
+  if(!CONFIG.vslUrl) return;
+  const v=document.querySelector(".js-vsl");
+  v.innerHTML='<iframe src="'+CONFIG.vslUrl+'" title="Video del Método CIA" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  v.hidden=false;
 })();
 </script>
 </body>
