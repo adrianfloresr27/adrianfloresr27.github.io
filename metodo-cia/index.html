@@ -453,7 +453,6 @@ const CONFIG = {
     if(v.duration&&visto>=v.duration*CONFIG.vslDesbloqueo) abrir();
   });
   v.addEventListener("seeking",()=>{ ult=v.currentTime; });
-  v.addEventListener("ended",abrir);
   v.addEventListener("error",abrir);
 })();
 </script>
