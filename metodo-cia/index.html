@@ -143,8 +143,34 @@ footer b{color:#fff}
  section{padding:56px 0}
 }
 /* VSL */
-.vsl{position:relative;aspect-ratio:16/9;margin:26px 0 0;border:3px solid var(--celeste);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-sec{position:relative;background:var(--noche);color:#fff;padding:34px 0 150px;overflow:hidden;text-align:center}
+.vsl-sec .wrap{position:relative;z-index:2}
+.vsl-sec .marca{margin-bottom:26px}
+.vsl-sec h1{font-size:clamp(28px,3.6vw,44px);font-weight:700;max-width:900px;margin:0 auto}
+.vsl-sec .sub{font:500 18px/1.6 Montserrat,sans-serif;color:#D5DEE8;margin:16px auto 28px;max-width:720px}
+.vsl-box{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;border:3px solid var(--celeste);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 8px rgba(164,215,234,.08)}
+.vsl-box video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.vsl-play{position:absolute;inset:0;border:0;padding:0;margin:0;background:transparent;cursor:pointer}
+.vsl-play span{position:absolute;left:61.5%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;background:var(--celeste);box-shadow:0 0 0 14px rgba(164,215,234,.25),0 14px 40px rgba(0,0,0,.5);animation:pulso 2s ease-in-out infinite}
+.vsl-play span:after{content:"";position:absolute;left:44px;top:33px;border-style:solid;border-width:26px 0 26px 42px;border-color:transparent transparent transparent var(--marino)}
+.vsl-play:hover span{transform:translate(-50%,-50%) scale(1.06)}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 10px rgba(164,215,234,.25),0 14px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 22px rgba(164,215,234,.08),0 14px 40px rgba(0,0,0,.5)}}
+.vsl-nota{margin:22px auto 0;font:600 16px Montserrat,sans-serif;color:var(--celeste)}
+.vsl-cta{display:none;max-width:560px;margin:28px auto 0}
+.vsl-cta .btn{margin:0 auto}
+.vsl-cta .alt{display:block;margin-top:16px;font:600 15px Montserrat,sans-serif;color:#D5DEE8}
+.vsl-cta .alt a{color:var(--celeste)}
+.desbloqueado .vsl-cta{display:block;animation:aparece .6s ease-out}
+.desbloqueado .vsl-nota{display:none}
+#resto{display:none}
+.desbloqueado #resto{display:block;animation:aparece .8s ease-out}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+ .vsl-sec{padding:24px 0 90px}
+ .vsl-box{margin:0 -10px;border-radius:10px}
+ .vsl-play span{left:65%;top:46%;width:56px;height:56px;box-shadow:none;animation:none}
+ .vsl-play span:after{left:21px;top:15px;border-width:13px 0 13px 20px}
+}
 /* TOQUE INMOBILIARIO HERO */
 .hero{overflow:hidden}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(9,27,43,0) 0%,rgba(9,27,43,.95) 32%,var(--noche) 48%);z-index:0}
@@ -161,6 +187,28 @@ footer b{color:#fff}
 </head>
 <body>
 
+<section class="vsl-sec">
+ <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#A4D7EA" fill-opacity=".10" d="M0 120V88h40V60h30v28h26V40h44v48h20V70l30-24 30 24v18h24V30h18V18h20v12h18v58h30V56h50v32h22V64l34-28 34 28v24h26V24h56v64h20V50h40v38h30V72l26-22 26 22v16h28V36h24V22h30v14h22v52h34V58h44v30h24V44h60v44h22V66l30-26 30 26v22h26V28h50v60h20V54h36v34h30V74l24-20 24 20v14h30V40h40v48h24V62h40v58z"/>
+  <path fill="#A4D7EA" fill-opacity=".18" d="M0 120v-14h60V92h40v14h50V84l26-18 26 18v22h70V96h40v10h60V90l30-20 30 20v16h80V94h50v12h70V86l28-20 28 20v20h90V96h40v10h60V92l24-16 24 16v14h80V98h50v8h70V88l30-20 30 20v18h60V96h46v24z"/>
+</svg>
+ <div class="wrap">
+  <div class="marca">Método CIA<small>Inteligencia comercial para agentes</small></div>
+  <h1>Descubre el sistema para que en 90 días <span class="ce">superes las captaciones de tu último trimestre</span>, con la IA como aliada.</h1>
+  <p class="sub">Dale play. En este video de 9 minutos te explico paso a paso cómo funciona el Método CIA.</p>
+  <div class="vsl-box">
+   <video class="js-vsl" src="vsl.mp4" poster="portada.jpg" preload="metadata" playsinline></video>
+   <button class="vsl-play js-play" aria-label="Reproducir el video"><span></span></button>
+  </div>
+  <p class="vsl-nota">🔒 Mira el video: la información completa del programa aparece mientras avanzas.</p>
+  <div class="vsl-cta">
+   <a class="btn js-checkout" href="#oferta">Quiero entrar al Método CIA</a>
+   <span class="alt">¿Prefieres delegarlo todo? <a class="js-diag-link" href="https://wa.me/51914478944?text=Hola%20Adrian%2C%20quiero%20mi%20sesi%C3%B3n%20gratis%20de%20diagn%C3%B3stico" target="_blank" rel="noopener">Agenda una sesión gratis de diagnóstico</a></span>
+  </div>
+ </div>
+</section>
+
+<div id="resto">
 <header class="hero">
  <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
   <path fill="#A4D7EA" fill-opacity=".10" d="M0 120V88h40V60h30v28h26V40h44v48h20V70l30-24 30 24v18h24V30h18V18h20v12h18v58h30V56h50v32h22V64l34-28 34 28v24h26V24h56v64h20V50h40v38h30V72l26-22 26 22v16h28V36h24V22h30v14h22v52h34V58h44v30h24V44h60v44h22V66l30-26 30 26v22h26V28h50v60h20V54h36v34h30V74l24-20 24 20v14h30V40h40v48h24V62h40v58z"/>
@@ -176,10 +224,8 @@ footer b{color:#fff}
   <text x="30" y="108" fill="#D5DEE8" font-family="Montserrat,sans-serif" font-weight="500" font-size="18">al año en comisiones</text>
  </svg>
  <div class="wrap">
-  <div class="marca">Método CIA<small>Inteligencia comercial para agentes</small></div>
   <div class="hero-txt">
    <h1>Crea un <span class="ce">sistema de captación con Inteligencia Artificial</span> en tu Instagram y en 90 días <span class="ce">supera las captaciones de tu último trimestre</span>, incluso si hoy no publicas nada o no sabes nada de IA.</h1>
-   <div class="vsl js-vsl" hidden></div>
    <p class="sub">Un programa online y práctico que destila lo que aplico desde 2021 en marketing inmobiliario, lo conecta con Inteligencia Artificial y lo convierte en acciones concretas para agentes inmobiliarios. Ordena tu marca, publica con constancia y capta propietarios sin perder tiempo ni gastar de más.</p>
    <a class="btn js-checkout" href="#oferta">Accede al Método CIA</a>
    <div class="precio-hero js-precio-hero">Inicio: lunes 11 de enero de 2027 · Solo 20 cupos</div>
@@ -354,6 +400,8 @@ footer b{color:#fff}
  </div>
 </section>
 
+</div>
+
 <footer>
  <div class="wrap"><b>CIA - Inteligencia comercial para agentes</b><span>Inteligencia Inmobiliaria · © 2026 Adrian Flores</span></div>
 </footer>
@@ -365,8 +413,8 @@ const CONFIG = {
   checkoutFundador: "https://pay.hotmart.com/M108946147T?off=gnkl8rm3",
   // Precio fundador: solo con ?oferta=fundador y hasta el 1-ene-2027 23:59 (Lima)
   finFundador: new Date("2027-01-01T23:59:59-05:00"),
-  // VSL: pega aquí el link de inserción del video (p. ej. https://cf-embed.play.hotmart.com/embed/XXXX). Vacío = no se muestra.
-  vslUrl: ""
+  // VSL: el resto de la página se muestra al ver este % del video (segundos realmente vistos). ?ver=todo lo salta.
+  vslDesbloqueo: 0.5
 };
 (function(){
   const q = new URLSearchParams(location.search);
@@ -391,10 +439,22 @@ const CONFIG = {
   tick(); setInterval(tick, 1000);
 })();
 (function(){
-  if(!CONFIG.vslUrl) return;
-  const v=document.querySelector(".js-vsl");
-  v.innerHTML='<iframe src="'+CONFIG.vslUrl+'" title="Video del Método CIA" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-  v.hidden=false;
+  const raiz=document.documentElement, LS="cia_vsl_ok";
+  const q=new URLSearchParams(location.search);
+  const abrir=()=>{ raiz.classList.add("desbloqueado"); try{localStorage.setItem(LS,"1")}catch(e){} };
+  let ok=false; try{ok=localStorage.getItem(LS)==="1"}catch(e){}
+  if(q.get("ver")==="todo"||ok) abrir();
+  const v=document.querySelector(".js-vsl"), b=document.querySelector(".js-play");
+  b.addEventListener("click",()=>{ v.controls=true; v.play(); b.remove(); });
+  let visto=0, ult=0;
+  v.addEventListener("timeupdate",()=>{
+    const d=v.currentTime-ult; ult=v.currentTime;
+    if(d>0&&d<1.5) visto+=d;
+    if(v.duration&&visto>=v.duration*CONFIG.vslDesbloqueo) abrir();
+  });
+  v.addEventListener("seeking",()=>{ ult=v.currentTime; });
+  v.addEventListener("ended",abrir);
+  v.addEventListener("error",abrir);
 })();
 </script>
 </body>
