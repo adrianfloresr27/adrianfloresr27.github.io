@@ -155,6 +155,11 @@ footer b{color:#fff}
 .vsl-play span:after{content:"";position:absolute;left:44px;top:33px;border-style:solid;border-width:26px 0 26px 42px;border-color:transparent transparent transparent var(--marino)}
 .vsl-play:hover span{transform:translate(-50%,-50%) scale(1.06)}
 @keyframes pulso{0%,100%{box-shadow:0 0 0 10px rgba(164,215,234,.25),0 14px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 22px rgba(164,215,234,.08),0 14px 40px rgba(0,0,0,.5)}}
+.vsl-ctrl{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:rgba(9,27,43,.82);border:1px solid rgba(164,215,234,.5);border-radius:999px;padding:8px 16px;z-index:3}
+.vsl-ctrl[hidden]{display:none}
+.vsl-ctrl button{background:none;border:0;color:#fff;font:700 18px/1 Montserrat,sans-serif;cursor:pointer;width:32px;height:32px;padding:0}
+.vsl-ctrl input{width:110px;accent-color:var(--celeste)}
+.vsl-box video{cursor:pointer}
 .vsl-nota{margin:22px auto 0;font:600 16px Montserrat,sans-serif;color:var(--celeste)}
 .vsl-cta{display:none;max-width:560px;margin:28px auto 0}
 .vsl-cta .btn{margin:0 auto}
@@ -199,6 +204,11 @@ footer b{color:#fff}
   <div class="vsl-box">
    <video class="js-vsl" src="vsl.mp4" poster="portada.jpg" preload="metadata" playsinline></video>
    <button class="vsl-play js-play" aria-label="Reproducir el video"><span></span></button>
+   <div class="vsl-ctrl js-ctrl" hidden>
+    <button class="js-pp" aria-label="Pausar">❚❚</button>
+    <button class="js-mute" aria-label="Silenciar">🔊</button>
+    <input class="js-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+   </div>
   </div>
   <p class="vsl-nota">🔒 Mira el video: la información completa del programa aparece mientras avanzas.</p>
   <div class="vsl-cta">
@@ -447,7 +457,15 @@ const CONFIG = {
   let ok=false; try{ok=localStorage.getItem(LS)==="1"}catch(e){}
   if(q.get("ver")==="todo"||ok) abrir();
   const v=document.querySelector(".js-vsl"), b=document.querySelector(".js-play");
-  b.addEventListener("click",()=>{ v.controls=true; v.play(); b.remove(); });
+  const ctrl=document.querySelector(".js-ctrl"), pp=document.querySelector(".js-pp"), mu=document.querySelector(".js-mute"), vol=document.querySelector(".js-vol");
+  const alternar=()=>{ v.paused?v.play():v.pause(); };
+  b.addEventListener("click",()=>{ v.play(); b.remove(); ctrl.hidden=false; });
+  v.addEventListener("click",alternar);
+  pp.addEventListener("click",alternar);
+  v.addEventListener("play",()=>{ pp.textContent="❚❚"; pp.setAttribute("aria-label","Pausar"); });
+  v.addEventListener("pause",()=>{ pp.textContent="▶"; pp.setAttribute("aria-label","Reproducir"); });
+  mu.addEventListener("click",()=>{ v.muted=!v.muted; mu.textContent=v.muted?"🔇":"🔊"; });
+  vol.addEventListener("input",()=>{ v.volume=+vol.value; v.muted=v.volume===0; mu.textContent=v.muted?"🔇":"🔊"; });
   let visto=0, ult=0;
   v.addEventListener("timeupdate",()=>{
     const d=v.currentTime-ult; ult=v.currentTime;
