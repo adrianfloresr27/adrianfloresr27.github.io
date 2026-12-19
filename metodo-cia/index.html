@@ -189,6 +189,13 @@ footer b{color:#fff}
  .grafico-inmo{width:88%;right:auto;left:6%;bottom:14px}
 }
 </style>
+<!-- Meta Pixel: Pixel Marca Personal - Adrian Flores -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2876678916085032');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2876678916085032&ev=PageView&noscript=1" alt=""></noscript>
+<!-- Fin Meta Pixel -->
 </head>
 <body>
 
@@ -436,6 +443,7 @@ const CONFIG = {
   document.querySelectorAll(".js-checkout").forEach(a => {
     a.href = (link && link !== "#oferta") ? link : "#oferta";
     if (link && link.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    a.addEventListener("click", () => { if (window.fbq && a.href.startsWith("http")) fbq("track","InitiateCheckout",{content_name:"Metodo CIA",currency:"PEN",value:fundador?397:697}); });
   });
   if (!fundador) return;
   document.querySelector(".js-tag").textContent = "Precio fundador · solo asistentes a la clase";
@@ -459,18 +467,18 @@ const CONFIG = {
   const v=document.querySelector(".js-vsl"), b=document.querySelector(".js-play");
   const ctrl=document.querySelector(".js-ctrl"), pp=document.querySelector(".js-pp"), mu=document.querySelector(".js-mute"), vol=document.querySelector(".js-vol");
   const alternar=()=>{ v.paused?v.play():v.pause(); };
-  b.addEventListener("click",()=>{ v.play(); b.remove(); ctrl.hidden=false; });
+  b.addEventListener("click",()=>{ v.play(); b.remove(); ctrl.hidden=false; if(window.fbq) fbq("trackCustom","VSLPlay"); });
   v.addEventListener("click",alternar);
   pp.addEventListener("click",alternar);
   v.addEventListener("play",()=>{ pp.textContent="❚❚"; pp.setAttribute("aria-label","Pausar"); });
   v.addEventListener("pause",()=>{ pp.textContent="▶"; pp.setAttribute("aria-label","Reproducir"); });
   mu.addEventListener("click",()=>{ v.muted=!v.muted; mu.textContent=v.muted?"🔇":"🔊"; });
   vol.addEventListener("input",()=>{ v.volume=+vol.value; v.muted=v.volume===0; mu.textContent=v.muted?"🔇":"🔊"; });
-  let visto=0, ult=0;
+  let visto=0, ult=0, pix50=false;
   v.addEventListener("timeupdate",()=>{
     const d=v.currentTime-ult; ult=v.currentTime;
     if(d>0&&d<1.5) visto+=d;
-    if(v.duration&&visto>=v.duration*CONFIG.vslDesbloqueo) abrir();
+    if(v.duration&&visto>=v.duration*CONFIG.vslDesbloqueo&&!pix50){ pix50=true; abrir(); if(window.fbq){ fbq("track","ViewContent",{content_name:"VSL Metodo CIA 50%"}); fbq("trackCustom","VSL50"); } }
   });
   v.addEventListener("seeking",()=>{ ult=v.currentTime; });
   v.addEventListener("error",abrir);

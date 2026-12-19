@@ -360,6 +360,7 @@
 
   function exito(j) {
     st.listo = true;
+    if (window.fbq) fbq('track', 'Schedule', { content_name: 'Sesion de diagnostico' });
     var s = new Date(st.slot), fin = new Date(s.getTime() + DURACION * 6e4), n = st.d.nombre.split(' ')[0];
     ov.querySelector('.ag').innerHTML = '<button class="ag-x" aria-label="Cerrar">×</button><div class="ag-ok"><div class="ic">' + IC.check + '</div>' +
       '<h3>Listo, ' + esc(n) + ', quedó agendada</h3><p>Te enviamos la invitación con el enlace de Google Meet a <b>' + esc(st.d.email) + '</b>. Acéptala para tenerla en tu calendario. Te escribiremos por WhatsApp para confirmar.</p>' +
